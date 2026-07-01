@@ -1,12 +1,12 @@
 # 跟 AI 說「存成 .md」時，為什麼不該讓它再寫一遍？
 
-> 一篇關於 **chat-to-doc** 的實戰筆記：從一次商業化諮詢、一次多付的 token，到一個可開源的小工具。
+> 一篇關於 **chat-to-doc** 的實戰筆記：從一次長對話、一次多付的 token，到一個可開源的小工具。
 
 ---
 
 ## 起點：一份已經講完的建議
 
-我在用 Grok Build 盤一個旅遊內容專案（shawan）的商業化路線——聯盟、數位白板、B2B Media Kit、PayUni 金流怎麼接。模型回了一大段結構化建議：診斷、借鑑別的產品、分階段路線圖，字數大約四千字。
+我在用 Grok Build 請模型幫忙整理一份**專案策略備忘**——現況、選項取捨、分階段做法。它回了一大段結構化 markdown，字數大約四千字。
 
 接著我只說了一句很自然的話：**「先存成 .md」**。
 
@@ -69,7 +69,7 @@
 
 Grok 會把對話寫進 `~/.grok/sessions/`（可用 `GROK_HOME` 改）。每個工作目錄一組，底下每個 session 有 `chat_history.jsonl`。
 
-我們選 **`chat_history.jsonl`** 當匯出來源，因為裡面的 assistant 訊息常帶**完整文字**（即使同一輪還有 tool calls）。實測同一個商業化 thread：`longest` 那則約 **4124 字、99 行**；用 `--which contains` 若沒設計好，還可能抽到較短的後續訊息——所以 skill 裡寫了多種選段策略。
+我們選 **`chat_history.jsonl`** 當匯出來源，因為裡面的 assistant 訊息常帶**完整文字**（即使同一輪還有 tool calls）。實測同一條工作區 session：`longest` 那則約 **四千字、近百行**；用 `--which contains` 若沒設計好，還可能抽到較短的後續訊息——所以 skill 裡寫了多種選段策略。
 
 進階用法：在要存檔的長文外圍加 HTML 註解 marker：
 
@@ -87,7 +87,7 @@ Grok 會把對話寫進 `~/.grok/sessions/`（可用 `GROK_HOME` 改）。每個
 |------|------|
 | **省 output token** | 存檔輪次從「再生成一篇」變成「一行 python + 短回覆」 |
 | **逐字可重現** | 來自當時 session 的 bytes，不是模型記憶重述 |
-| **可 diff、可稽核** | 和對話紀錄對得起來，適合決策稿、商業備忘 |
+| **可 diff、可稽核** | 和對話紀錄對得起來，適合決策稿、設計備忘 |
 | **佔位符模板** | `{{TITLE}}`、`{{DATE}}`、`{{BODY}}`，frontmatter 不用手補 |
 | **選段規則** | `last-substantial` 跳過「已寫入」短句；`longest` 抓整份報告；`contains` 對標題 |
 | **降級清楚** | 沒 session、要重寫、要精簡版 → 才回到正常 `Write` |
@@ -130,7 +130,7 @@ chat-to-doc 的哲學很土：**對話付過錢的內容，就用對話的紀錄
 
 若你也在寫 agent 全域規範、或常說「把剛才那份存進 repo」，歡迎直接用開源 repo，或告訴我你用的是哪一家 IDE 的 session 格式——下一版可以一起把 ETL 接上去。
 
-**Repo：** [github.com/fred1357944/chat-to-doc](https://github.com/fred1357944/chat-to-doc)（請替換為你的實際網址）
+**Repo：** [github.com/fred1357944/chat-to-doc](https://github.com/fred1357944/chat-to-doc)
 
 ---
 

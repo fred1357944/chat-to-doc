@@ -40,7 +40,7 @@ Optional: `--session-id UUID`, `--transcript path/to/chat_history.jsonl`, `--str
 ## Agent workflow
 
 1. Parse **out path** and **title** from user message (default title = filename stem).
-2. Pick **selection rule**: default `last-substantial`; if user said "剛才那份商業化建議" use `contains` or `longest`; if markers present use `markers`.
+2. Pick **selection rule**: default `last-substantial`; if user said "剛才那份長文／報告" use `contains` or `longest`; if markers present use `markers`.
 3. Run script; on success reply briefly: path, line count, `message_index`, rule — **no body in chat**.
 4. On failure (`error: no assistant message…`): ask one clarifying question OR use `--dry-run` to list indices; last resort `Write`.
 
