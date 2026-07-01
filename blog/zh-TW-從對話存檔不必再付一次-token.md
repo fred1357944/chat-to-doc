@@ -100,7 +100,7 @@ Grok 會把對話寫進 `~/.grok/sessions/`（可用 `GROK_HOME` 改）。每個
 ## 一分鐘上手
 
 ```bash
-git clone https://github.com/YOUR_USER/chat-to-doc.git
+git clone https://github.com/fred1357944/chat-to-doc.git
 # 或只複製 scripts/export_chat_to_md.py
 
 python3 scripts/export_chat_to_md.py \
@@ -130,7 +130,7 @@ chat-to-doc 的哲學很土：**對話付過錢的內容，就用對話的紀錄
 
 若你也在寫 agent 全域規範、或常說「把剛才那份存進 repo」，歡迎直接用開源 repo，或告訴我你用的是哪一家 IDE 的 session 格式——下一版可以一起把 ETL 接上去。
 
-**Repo：** [github.com/YOUR_USER/chat-to-doc](https://github.com/YOUR_USER/chat-to-doc)（請替換為你的實際網址）
+**Repo：** [github.com/fred1357944/chat-to-doc](https://github.com/fred1357944/chat-to-doc)（請替換為你的實際網址）
 
 ---
 
